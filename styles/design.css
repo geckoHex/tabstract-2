@@ -94,6 +94,7 @@ body :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .btn-primary:hover, .btn-blue:hover { background: #0062c7; border-color: transparent; }
 .icon-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 104px), 1fr)); gap: 12px 16px; padding: 24px 12px; }
 .icon-item { min-width: 0; }
+.icon-grid > .icon-item, .favorites-grid > .icon-item { transition: none; }
 .icon-grid > .icon-item { background: transparent; border: 1px solid transparent; padding: 12px 4px 10px; min-height: 92px; gap: 8px; }
 .icon-grid > .icon-item:hover { background: #ffffff08; border-color: #ffffff0a; }
 .icon-grid > .icon-item.drop-target { background: #ffffff14; border-color: var(--accent); }
@@ -108,11 +109,7 @@ body :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .icon-label { font-size: 12px; max-width: 100%; text-shadow: none; }
 /* A solid label backing keeps bookmark names readable over every wallpaper. */
 body[class*="wallpaper-"] .icon-grid .icon-label { background: #1c1c1e; border-radius: 4px; padding: 2px 5px; }
-body[class*="wallpaper-"] .icon-grid .bookmark-menu-btn { background: #252527; }
 body[class*="wallpaper-"] .grid-empty { background: #252527; border: 1px solid var(--border); border-radius: var(--radius); }
-.bookmark-menu-btn { position: absolute; top: 3px; right: 3px; width: 28px; height: 28px; background: transparent; color: var(--text-secondary); border: 0; border-radius: 7px; font-size: 20px; line-height: 1; cursor: pointer; opacity: 0; }
-.icon-item:hover .bookmark-menu-btn, .icon-item:focus-within .bookmark-menu-btn { opacity: 1; }
-.bookmark-menu-btn:hover { background: var(--surface-active); color: var(--text-primary); }
 .grid-empty { max-width: 100%; padding: 28px; }
 .grid-empty p { max-width: 320px; font-size: 13px; line-height: 1.6; }
 .empty-bookmark-icon { opacity: .35; width: 48px; height: 48px; margin-bottom: 6px; }
@@ -259,7 +256,6 @@ body .search-input:focus-visible { outline: none; }
   .icon-grid > .icon-item { min-height: 88px; }
   .grid-scroll { overflow: visible; flex: 1 0 auto; }
   .icon-grid:has(> .grid-empty:only-child) { min-height: 240px; }
-  .bookmark-menu-btn { opacity: 1; }
   .modal { padding: 16px; }
   .settings-shell { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 16px; }
   .settings-sidebar { flex-direction: row; overflow-x: auto; padding: 4px 4px 8px; border-right: 0; border-bottom: 1px solid var(--border); }
@@ -283,8 +279,8 @@ body .search-input:focus-visible { outline: none; }
 }
 
 @media (hover: none), (pointer: coarse) {
-  .bookmark-menu-btn, .saves-item-actions { opacity: 1; }
-  .action-btn, .toolbar-utility, .bookmark-menu-btn, .saves-item-lock, .saves-item-archive, .modal-close { min-width: 44px; min-height: 44px; }
+  .saves-item-actions { opacity: 1; }
+  .action-btn, .toolbar-utility, .saves-item-lock, .saves-item-archive, .modal-close { min-width: 44px; min-height: 44px; }
   .path-segment, .saves-toolbar-btn, .settings-btn, .settings-tab, .context-menu-item, .btn-primary, .btn-secondary, .btn-danger, .btn-blue { min-height: 44px; }
   .settings-panel .settings-data-btn, .settings-panel .settings-number-input, .settings-panel .settings-text-input, .settings-panel .custom-select-trigger { min-height: 44px; }
 }
@@ -297,7 +293,7 @@ body .search-input:focus-visible { outline: none; }
   .custom-select-menu:not([hidden]),
   .settings-panel:not([hidden]) { animation: surface-fade-in 120ms ease-out; }
 
-  .toolbar-utility, .bookmark-menu-btn {
+  .toolbar-utility {
     transition: background var(--transition), color var(--transition), opacity var(--transition);
   }
 
@@ -312,15 +308,9 @@ body .search-input:focus-visible { outline: none; }
   }
 }
 
-@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  .icon-item:not(.dragging):hover .folder-icon-wrap,
-  .icon-item:not(.dragging):hover .link-icon-wrap { transform: translateY(-2px); }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
 
-/* The primary tile target and its actions are sibling buttons. */
+/* The full tile remains a keyboard-accessible button. */
 .bookmark-open-btn { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: inherit; background: transparent; cursor: pointer; z-index: 1; }
-.bookmark-menu-btn { z-index: 2; }

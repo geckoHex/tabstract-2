@@ -71,6 +71,7 @@ export function initBookmarks(ctx) {
   function showItemContextMenu(e, id, type) {
     e.preventDefault();
     hideGridContextMenu();
+    contextMenuTrigger = e.currentTarget.querySelector(".bookmark-open-btn");
     contextItemId = id;
     contextItemType = type;
     ctxOpenNewTab.hidden = type !== "link";
@@ -87,6 +88,7 @@ export function initBookmarks(ctx) {
       ctxFavorite.disabled = state.data.favorites.length >= MAX_FAVORITES;
     }
     positionContextMenu(itemContextMenu, e);
+    itemContextMenu.querySelector("button:not([hidden]):not(:disabled)")?.focus();
   }
 
   function showGridContextMenu(e) {
@@ -257,26 +259,13 @@ export function initBookmarks(ctx) {
     }
   }
 
-  function prepareIcon(el, id, type, label) {
+  function prepareIcon(el, type, label) {
     el.title = label;
     const open = document.createElement("button");
     open.type = "button";
     open.className = "bookmark-open-btn";
     open.setAttribute("aria-label", `${type === "folder" ? "Open folder" : "Open bookmark"}: ${label}`);
     el.appendChild(open);
-    const menu = document.createElement("button");
-    menu.type = "button";
-    menu.className = "bookmark-menu-btn";
-    menu.textContent = "⋯";
-    menu.setAttribute("aria-label", `Actions for ${label}`);
-    menu.addEventListener("click", (e) => {
-      e.stopPropagation();
-      contextMenuTrigger = menu;
-      const rect = menu.getBoundingClientRect();
-      showItemContextMenu({ preventDefault() {}, clientX: rect.right, clientY: rect.bottom }, id, type);
-      itemContextMenu.querySelector("button:not([hidden]):not(:disabled)")?.focus();
-    });
-    el.appendChild(menu);
   }
 
   function makeFolderIcon(folder, opts = {}) {
@@ -284,7 +273,7 @@ export function initBookmarks(ctx) {
     const el = document.createElement("div");
     el.className = "icon-item";
     el.dataset.id = folder.id;
-    prepareIcon(el, folder.id, "folder", folder.name);
+    prepareIcon(el, "folder", folder.name);
     const wrap = document.createElement("div");
     wrap.className = "folder-icon-wrap";
     const folderImg = document.createElement("img");
@@ -327,7 +316,7 @@ export function initBookmarks(ctx) {
     const el = document.createElement("div");
     el.className = "icon-item";
     el.dataset.id = link.id;
-    prepareIcon(el, link.id, "link", link.title || hostname(link.url));
+    prepareIcon(el, "link", link.title || hostname(link.url));
     const wrap = document.createElement("div");
     wrap.className = "link-icon-wrap";
     const favSrc = linkIconSrc(link);
